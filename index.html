@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SIM Clicker — Серый Сигнал</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Летающие пчёлки Билайн -->
+  <div class="bees-bg" id="bees-bg"></div>
+
+  <div id="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="balance-box">
+        <span class="label">Баланс</span>
+        <span id="balance">0</span>
+        <span class="currency">₽</span>
+      </div>
+      <div class="sim-status">
+        <span id="sim-indicator">Нет SIM</span>
+      </div>
+    </header>
+
+    <!-- Lore banner -->
+    <div class="lore-banner" id="lore-banner">
+      <p id="lore-text">Добро пожаловать в подпольный рынок серых SIM-карт. Вставляй, жми, зарабатывай.</p>
+    </div>
+
+    <!-- Phone area -->
+    <main class="phone-area">
+      <div class="phone" id="phone">
+        <div class="phone-screen">
+          <div class="signal" id="signal">▌▌▌▌</div>
+          <div class="phone-display" id="display">
+            <div class="click-count" id="click-count">0 / 100</div>
+            <div class="status-text" id="status-text">Вставь SIM</div>
+          </div>
+          <div class="sim-slot" id="sim-slot">
+            <div class="sim-card" id="sim-card"></div>
+          </div>
+        </div>
+        <div class="phone-body">
+          <button class="click-btn" id="click-btn" disabled>НАЖАТЬ</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Controls -->
+    <section class="controls">
+      <button class="action-btn buy-btn" id="buy-sim" disabled>
+        Купить SIM — 80₽
+      </button>
+      <button class="action-btn shop-btn" id="open-shop">
+        Улучшения
+      </button>
+    </section>
+
+    <!-- Shop Modal -->
+    <div class="modal hidden" id="shop-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Чёрный рынок улучшений</h2>
+          <button class="close-btn" id="close-shop">✕</button>
+        </div>
+        <div class="shop-list" id="shop-list"></div>
+        <div class="creator-lore">
+          Создано великим <b>Andry H2H</b> — отцом серого сигнала и покровителем всех пчёл.
+        </div>
+      </div>
+    </div>
+
+    <!-- Incoming Call Modal -->
+    <div class="call-modal hidden" id="call-modal">
+      <div class="call-box">
+        <div class="call-avatar">📞</div>
+        <div class="call-from" id="call-from">Неизвестный</div>
+        <div class="call-message" id="call-message"></div>
+        <button class="call-hangup" id="call-hangup">Сбросить</button>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast hidden" id="toast"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

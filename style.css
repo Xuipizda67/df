@@ -1,0 +1,552 @@
+:root {
+  --bg: #0a0a0a;
+  --card: #141414;
+  --accent: #ffe500;          /* жёлтый Билайн */
+  --accent-dim: #e6c800;
+  --danger: #ff3b3b;
+  --text: #ffffff;
+  --muted: #a0a0a0;
+  --phone: #1a1a1a;
+  --screen: #0d0d0d;
+  --sim: #ffe500;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#app {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 12px 16px 24px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.balance-box {
+  background: var(--card);
+  border: 1px solid #333;
+  border-radius: 12px;
+  padding: 8px 14px;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.balance-box .label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+#balance {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.currency {
+  font-size: 14px;
+  color: var(--accent-dim);
+}
+
+.sim-status {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+#sim-indicator.active {
+  color: var(--accent);
+}
+
+/* Lore */
+.lore-banner {
+  background: linear-gradient(90deg, #1a1a1a, #111);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* Phone */
+.phone-area {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 10px 0 20px;
+}
+
+.phone {
+  width: 220px;
+  background: var(--phone);
+  border-radius: 28px;
+  padding: 14px 12px 18px;
+  box-shadow: 0 0 0 3px #333, 0 20px 40px rgba(0,0,0,0.6);
+  position: relative;
+}
+
+.phone-screen {
+  background: var(--screen);
+  border-radius: 18px;
+  height: 280px;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid #333;
+}
+
+.signal {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: -2px;
+}
+
+.phone-display {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  width: 100%;
+}
+
+.click-count {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.status-text {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.sim-slot {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70px;
+  height: 28px;
+  background: #111;
+  border: 1px dashed #333;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sim-card {
+  width: 58px;
+  height: 20px;
+  background: var(--sim);
+  border-radius: 3px;
+  display: none;
+  position: relative;
+}
+
+.sim-card::after {
+  content: 'SIM';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  font-weight: 700;
+  color: #222;
+  letter-spacing: 1px;
+}
+
+.sim-card.visible {
+  display: block;
+  animation: insert 0.3s ease;
+}
+
+@keyframes insert {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.phone-body {
+  margin-top: 14px;
+  display: flex;
+  justify-content: center;
+}
+
+.click-btn {
+  width: 140px;
+  height: 48px;
+  border: none;
+  border-radius: 24px;
+  background: linear-gradient(180deg, #2a2a2a, #1a1a1a);
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.15s;
+  box-shadow: 0 4px 0 #000;
+}
+
+.click-btn:not(:disabled) {
+  background: linear-gradient(180deg, var(--accent), var(--accent-dim));
+  color: #000;
+  box-shadow: 0 4px 0 #b39b00;
+}
+
+.click-btn:not(:disabled):active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #b39b00;
+}
+
+.click-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.action-btn {
+  flex: 1;
+  padding: 14px 10px;
+  border: none;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+.buy-btn {
+  background: #1a1a1a;
+  color: var(--text);
+  border: 1px solid #333;
+}
+
+.buy-btn:not(:disabled):active {
+  background: #222;
+}
+
+.buy-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.shop-btn {
+  background: linear-gradient(135deg, #1a1a1a, #111);
+  color: var(--accent);
+  border: 1px solid var(--accent-dim);
+}
+
+.shop-btn:active {
+  opacity: 0.85;
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 100;
+  padding: 0;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: var(--card);
+  width: 100%;
+  max-width: 420px;
+  max-height: 75vh;
+  border-radius: 20px 20px 0 0;
+  padding: 20px 16px 30px;
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.modal-header h2 {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 22px;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+.shop-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.upgrade-card {
+  background: #111;
+  border: 1px solid #333;
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.upgrade-card h3 {
+  font-size: 15px;
+  color: var(--accent);
+}
+
+.upgrade-card p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.upgrade-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.upgrade-price {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.upgrade-btn {
+  background: var(--accent);
+  color: #0a0c10;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.upgrade-btn:disabled {
+  background: #333;
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.upgrade-level {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1a1a1a;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  z-index: 200;
+  white-space: nowrap;
+  animation: toastIn 0.25s ease;
+}
+
+.toast.hidden {
+  display: none;
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(10px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* Click feedback */
+.phone.clicked {
+  animation: phoneShake 0.12s ease;
+}
+
+@keyframes phoneShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+
+/* ===== BEES BACKGROUND ===== */
+.bees-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.bee {
+  position: absolute;
+  font-size: 22px;
+  opacity: 0.7;
+  animation: fly linear infinite;
+  filter: drop-shadow(0 0 4px #ffe500);
+}
+
+@keyframes fly {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(40px, -30px) rotate(15deg);
+  }
+  50% {
+    transform: translate(-20px, 20px) rotate(-10deg);
+  }
+  75% {
+    transform: translate(30px, 40px) rotate(8deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+#app {
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== CALL MODAL ===== */
+.call-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 300;
+  padding: 20px;
+}
+
+.call-modal.hidden {
+  display: none;
+}
+
+.call-box {
+  background: #111;
+  border: 2px solid var(--accent);
+  border-radius: 20px;
+  padding: 28px 24px;
+  text-align: center;
+  max-width: 320px;
+  width: 100%;
+  animation: callIn 0.3s ease;
+}
+
+@keyframes callIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.call-avatar {
+  font-size: 48px;
+  margin-bottom: 12px;
+  animation: ring 0.5s ease infinite alternate;
+}
+
+@keyframes ring {
+  from { transform: rotate(-12deg); }
+  to { transform: rotate(12deg); }
+}
+
+.call-from {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.call-message {
+  font-size: 16px;
+  color: var(--text);
+  line-height: 1.45;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+.call-hangup {
+  background: var(--danger);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 28px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.call-hangup:active {
+  opacity: 0.85;
+}
+
+/* Creator lore in shop */
+.creator-lore {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #333;
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.4;
+}
+
+.creator-lore b {
+  color: var(--accent);
+}
